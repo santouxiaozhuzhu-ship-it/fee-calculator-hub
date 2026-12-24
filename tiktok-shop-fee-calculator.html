@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Shop Fee &amp; Profit Calculator (2026 US) — Referral &amp; Affiliate | FeeCalc Hub</title>
+  <meta name="description" content="Free 2026 TikTok Shop US seller fee calculator. Calculate 6% referral fees, creator affiliate commissions, FBT fulfillment and shipping costs, ad spend, net profit, and target price." />
+  <link rel="canonical" href="https://santouxiaozhuzhu-ship-it.github.io/fee-calculator-hub/tiktok-shop-fee-calculator.html" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --red: #dc2626;
+      --amber: #d97706;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+    }
+
+    .hero { margin-bottom: 26px; }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 700px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .has-prefix input { padding-left: 26px; }
+    input:focus, select:focus { border-color: var(--accent); }
+    .hidden { display: none !important; }
+
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .result-hero {
+      background: var(--green-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .result-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #047857;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .result-value {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #065f46;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .result-sub {
+      font-size: 0.84rem;
+      color: #047857;
+      margin-top: 4px;
+    }
+
+    .bar-wrap {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 18px;
+    }
+
+    .bar-net { background: var(--green); height: 100%; transition: width 0.2s ease; }
+    .bar-fee { background: var(--red); height: 100%; transition: width 0.2s ease; }
+    .bar-cost { background: var(--amber); height: 100%; transition: width 0.2s ease; }
+
+    .breakdown {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .breakdown li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+
+    .breakdown li span:first-child { color: var(--muted); }
+    .breakdown li span:last-child {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover { background: #e2e8f0; }
+
+    .section { margin-top: 48px; }
+
+    .section h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      color: #334155;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .faq-item h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 24px 20px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .calc-grid, .faq-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./" class="brand">FeeCalc Hub</a>
+      <nav class="nav-links" aria-label="Calculators">
+        <a href="./" class="nav-link">Stripe / PayPal / Etsy</a>
+        <a href="./ebay-fee-calculator.html" class="nav-link">eBay</a>
+        <a href="./amazon-fee-calculator.html" class="nav-link">Amazon FBA</a>
+        <a href="./shopify-fee-calculator.html" class="nav-link">Shopify</a>
+        <a href="./tiktok-shop-fee-calculator.html" class="nav-link active">TikTok Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>TikTok Shop Fee &amp; Profit Calculator (2026 US)</h1>
+      <p>Calculate exact TikTok Shop referral fees, creator affiliate commissions, FBT or self-shipping costs, ad spend, and real net profit—or reverse-calculate your ideal product price.</p>
+    </section>
+
+    <div class="calc-grid">
+      <div class="card">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="forward">Calculate Net Profit</button>
+          <button class="mode-btn" data-mode="reverse">Reverse Target Price</button>
+        </div>
+
+        <div class="field">
+          <label id="primary-label" for="primary-amount">Product Sale Price (USD)</label>
+          <div class="input-wrap has-prefix">
+            <span class="prefix">$</span>
+            <input type="number" id="primary-amount" value="35" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="ref-tier">Referral Fee Rate (US)</label>
+            <select id="ref-tier">
+              <option value="6">Most Categories — 6.0%</option>
+              <option value="5">Select Jewelry / Pre-Owned — 5.0%</option>
+              <option value="8">Higher-Tier / Specialty — 8.0%</option>
+              <option value="3">New Seller Promo (30 days) — 3.0%</option>
+              <option value="custom">Custom Referral %</option>
+            </select>
+          </div>
+          <div>
+            <label for="affiliate-rate">Creator Affiliate Commission (%)</label>
+            <input type="number" id="affiliate-rate" value="15" min="0" max="80" step="0.5" />
+          </div>
+        </div>
+
+        <div id="custom-ref-wrap" class="field hidden">
+          <label for="custom-ref">Custom Referral Fee (%)</label>
+          <input type="number" id="custom-ref" value="6" min="0" max="50" step="0.1" />
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="ship-charge">Shipping Paid by Buyer ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="ship-charge" value="0" min="0" step="0.01" />
+            </div>
+          </div>
+          <div>
+            <label for="ship-cost">Shipping / FBT Fulfillment ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="ship-cost" value="4.70" min="0" step="0.01" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="item-cost">Product Cost / COGS ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="item-cost" value="8.00" min="0" step="0.01" />
+            </div>
+          </div>
+          <div>
+            <label for="ad-cost">Shop Ads / Samples / Promo ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="ad-cost" value="3.00" min="0" step="0.01" />
+            </div>
+          </div>
+        </div>
+
+        <div class="check-group">
+          <label class="check-label">
+            <input type="checkbox" id="smart-promo" />
+            Include Smart Promotion co-funding (+3.5% of order)
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label" id="result-label">Estimated Net Profit</div>
+          <div class="result-value" id="result-value">$11.95</div>
+          <div class="result-sub" id="result-sub">Profit margin: 34.1% · ROI: 76.1%</div>
+        </div>
+
+        <div class="bar-wrap" aria-hidden="true">
+          <div class="bar-net" id="bar-net" style="width: 34%;"></div>
+          <div class="bar-fee" id="bar-fee" style="width: 21%;"></div>
+          <div class="bar-cost" id="bar-cost" style="width: 45%;"></div>
+        </div>
+
+        <ul class="breakdown" id="breakdown-list"></ul>
+
+        <button class="copy-btn" id="copy-btn">Copy Calculation Summary</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>2026 TikTok Shop US Seller Fee Overview</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fee Type</th>
+              <th>Typical US Rate</th>
+              <th>How It Applies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Referral Fee</strong></td>
+              <td>6% standard (5% select categories)</td>
+              <td>Calculated on customer payment (item price + buyer-paid shipping), excluding sales tax. Covers payment processing.</td>
+            </tr>
+            <tr>
+              <td><strong>Creator Affiliate Commission</strong></td>
+              <td>1% – 80% (10%–20% common)</td>
+              <td>Seller-set rate paid only on orders driven by a TikTok affiliate creator's video or livestream.</td>
+            </tr>
+            <tr>
+              <td><strong>Fulfilled by TikTok (FBT)</strong></td>
+              <td>~$4.70+ (8–12 oz single unit)</td>
+              <td>Optional per-unit pick, pack, and delivery fee; first 60 days of storage are typically free.</td>
+            </tr>
+            <tr>
+              <td><strong>Refund Admin Fee</strong></td>
+              <td>20% of referral fee (max $5/SKU)</td>
+              <td>Retained by TikTok when a completed order is refunded or returned.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>TikTok Shop Seller Fee FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Does TikTok Shop charge a separate payment processing fee?</h3>
+          <p>No. TikTok Shop bundles payment processing into its standard category referral fee, so there is no extra Stripe or PayPal percentage deducted on top.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is the referral fee charged on shipping?</h3>
+          <p>Yes. For US orders, TikTok Shop calculates the referral fee percentage on the total customer payment, including buyer-paid shipping, minus sales tax.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I pay affiliate commission on every order?</h3>
+          <p>No. You only pay affiliate commission when a buyer purchases through a creator's product link, video, or live session. Set Affiliate Commission to 0% above to calculate organic or self-run Shop Ad orders.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens to fees if a customer requests a refund?</h3>
+          <p>TikTok refunds most of the referral fee back to you but retains a refund administration fee equal to 20% of the referral fee, capped at $5.00 per SKU per refund.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 FeeCalc Hub · <a href="./">All Calculators</a> · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy Policy</a></span>
+    <span>Estimates based on standard US TikTok Shop rates; confirm exact category fees in TikTok Shop Seller Center.</span>
+  </footer>
+
+  <script>
+    let mode = "forward";
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+
+    function getRefRate() {
+      const val = $("ref-tier").value;
+      if (val === "custom") {
+        return Math.max(0, Math.min(50, parseFloat($("custom-ref").value) || 0)) / 100;
+      }
+      return parseFloat(val) / 100;
+    }
+
+    function updateVisibility() {
+      $("custom-ref-wrap").classList.toggle("hidden", $("ref-tier").value !== "custom");
+      $("primary-label").textContent =
+        mode === "forward" ? "Product Sale Price (USD)" : "Desired Net Profit (USD)";
+    }
+
+    function computeForward(itemPrice) {
+      const refRate = getRefRate();
+      const affRate = Math.max(0, Math.min(80, parseFloat($("affiliate-rate").value) || 0)) / 100;
+      const shipCharge = Math.max(0, parseFloat($("ship-charge").value) || 0);
+      const shipCost = Math.max(0, parseFloat($("ship-cost").value) || 0);
+      const itemCost = Math.max(0, parseFloat($("item-cost").value) || 0);
+      const adCost = Math.max(0, parseFloat($("ad-cost").value) || 0);
+      const smartPromoRate = $("smart-promo").checked ? 0.035 : 0;
+
+      const revenue = itemPrice + shipCharge;
+      const refFee = revenue * refRate;
+      const affFee = itemPrice * affRate;
+      const smartPromoFee = revenue * smartPromoRate;
+
+      const totalFees = refFee + affFee + smartPromoFee;
+      const totalCosts = itemCost + shipCost + adCost;
+      const netProfit = revenue - totalFees - totalCosts;
+
+      return {
+        itemPrice, shipCharge, revenue,
+        refRate, affRate, smartPromoRate,
+        refFee, affFee, smartPromoFee,
+        totalFees, totalCosts, netProfit
+      };
+    }
+
+    function solveReverse(targetProfit) {
+      const refRate = getRefRate();
+      const affRate = Math.max(0, Math.min(80, parseFloat($("affiliate-rate").value) || 0)) / 100;
+      const shipCharge = Math.max(0, parseFloat($("ship-charge").value) || 0);
+      const shipCost = Math.max(0, parseFloat($("ship-cost").value) || 0);
+      const itemCost = Math.max(0, parseFloat($("item-cost").value) || 0);
+      const adCost = Math.max(0, parseFloat($("ad-cost").value) || 0);
+      const smartPromoRate = $("smart-promo").checked ? 0.035 : 0;
+
+      const totalCosts = itemCost + shipCost + adCost;
+      const denom = 1 - refRate - affRate - smartPromoRate;
+      if (denom <= 0.01) return computeForward(0);
+
+      const itemPrice = Math.max(
+        0,
+        (targetProfit + totalCosts - shipCharge * (1 - refRate - smartPromoRate)) / denom
+      );
+      return computeForward(itemPrice);
+    }
+
+    function calculate() {
+      const inputVal = Math.max(0, parseFloat($("primary-amount").value) || 0);
+      const res = mode === "forward" ? computeForward(inputVal) : solveReverse(inputVal);
+
+      const margin = res.revenue > 0 ? (res.netProfit / res.revenue) * 100 : 0;
+      const roi = res.totalCosts > 0 ? (res.netProfit / res.totalCosts) * 100 : 0;
+
+      if (mode === "forward") {
+        $("result-label").textContent = "Estimated Net Profit";
+        $("result-value").textContent = fmt(res.netProfit);
+        $("result-sub").textContent = `Profit margin: ${margin.toFixed(1)}% · ROI: ${roi.toFixed(1)}%`;
+      } else {
+        $("result-label").textContent = "Recommended Product Price";
+        $("result-value").textContent = fmt(res.itemPrice);
+        $("result-sub").textContent = `Total buyer payment: ${fmt(res.revenue)} · Total fees: ${fmt(res.totalFees)}`;
+      }
+
+      const denom = res.revenue > 0 ? res.revenue : 1;
+      const netPct = res.revenue > 0 ? Math.max(0, (res.netProfit / denom) * 100) : 0;
+      const feePct = res.revenue > 0 ? Math.min(100, (res.totalFees / denom) * 100) : 0;
+      const costPct = res.revenue > 0 ? Math.min(100 - feePct, (res.totalCosts / denom) * 100) : 0;
+
+      $("bar-net").style.width = `${netPct}%`;
+      $("bar-fee").style.width = `${feePct}%`;
+      $("bar-cost").style.width = `${costPct}%`;
+
+      const rows = [
+        ["Customer Payment (Product + Shipping)", fmt(res.revenue), ""],
+        [`TikTok Referral Fee (${(res.refRate * 100).toFixed(1)}%)`, "-" + fmt(res.refFee), "text-red"]
+      ];
+
+      if (res.affRate > 0) {
+        rows.push([`Affiliate Commission (${(res.affRate * 100).toFixed(1)}%)`, "-" + fmt(res.affFee), "text-red"]);
+      }
+      if (res.smartPromoRate > 0) {
+        rows.push(["Smart Promotion Co-Funding (3.5%)", "-" + fmt(res.smartPromoFee), "text-red"]);
+      }
+
+      rows.push(["Total Platform & Creator Fees", "-" + fmt(res.totalFees), "text-red"]);
+      rows.push(["COGS + Fulfillment + Ads/Samples", "-" + fmt(res.totalCosts), ""]);
+      rows.push(["Estimated Net Profit", fmt(res.netProfit), res.netProfit >= 0 ? "text-green" : "text-red"]);
+
+      $("breakdown-list").innerHTML = rows
+        .map(([k, v, cls]) => `<li><span>${k}</span><span class="${cls}">${v}</span></li>`)
+        .join("");
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        updateVisibility();
+        calculate();
+      });
+    });
+
+    [
+      "primary-amount", "ref-tier", "custom-ref", "affiliate-rate",
+      "ship-charge", "ship-cost", "item-cost", "ad-cost", "smart-promo"
+    ].forEach((id) => {
+      const el = $(id);
+      el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+        updateVisibility();
+        calculate();
+      });
+    });
+
+    $("copy-btn").addEventListener("click", () => {
+      const lines = [
+        "[TikTok Shop Calculation — FeeCalc Hub]",
+        `${$("result-label").textContent}: ${$("result-value").textContent} (${$("result-sub").textContent})`
+      ];
+      document.querySelectorAll("#breakdown-list li").forEach((li) => {
+        const spans = li.querySelectorAll("span");
+        lines.push(`${spans[0].textContent}: ${spans[1].textContent}`);
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const btn = $("copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Calculation Summary"), 1800);
+      });
+    });
+
+    updateVisibility();
+    calculate();
+  </script>
+</body>
+</html>
