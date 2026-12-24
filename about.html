@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Contact | FeeCalc Hub</title>
+  <meta name="description" content="Learn about FeeCalc Hub, our 2026 fee calculation methodology for Stripe, PayPal, Etsy, eBay, and Amazon FBA, and how to contact us for rate updates." />
+  <link rel="canonical" href="https://santouxiaozhuzhu-ship-it.github.io/fee-calculator-hub/about.html" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --green: #059669;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 8px 0 16px 20px;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    li { margin-bottom: 8px; }
+
+    a { color: #0f172a; text-decoration: underline; }
+
+    .contact-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .contact-btn:hover { opacity: 0.9; }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 24px 20px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .doc-card { padding: 24px 20px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./" class="brand">FeeCalc Hub</a>
+      <nav class="nav-links" aria-label="Calculators">
+        <a href="./" class="nav-link">Stripe / PayPal / Etsy</a>
+        <a href="./ebay-fee-calculator.html" class="nav-link">eBay Calculator</a>
+        <a href="./amazon-fee-calculator.html" class="nav-link">Amazon FBA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc-card">
+      <h1>About FeeCalc Hub</h1>
+      <p class="lead">Fast, transparent, and free fee calculators built for online sellers, e-commerce brands, and independent freelancers.</p>
+
+      <h2>Why We Built This Site</h2>
+      <p>Online marketplaces and payment processors rarely charge a single flat percentage. Between fixed per-order fees, fees applied to shipping and sales tax, fulfillment tiers, and ad spend, it is easy to underprice products and lose margin without realizing it.</p>
+      <p>FeeCalc Hub was created to give sellers a clean, distraction-free workspace to estimate exact take-home profit—and reverse-calculate the exact price needed to hit a target payout—with no sign-ups, spreadsheets, or paywalls.</p>
+
+      <h2>Our Calculation Methodology</h2>
+      <ul>
+        <li><strong>Published 2026 US Schedules:</strong> Default rates reflect standard US fee structures across major payment processors and marketplaces.</li>
+        <li><strong>Custom Overrides Included:</strong> Because fees vary by account tier, volume discounts, and country, our calculators let you enter custom rates, ad spend, and shipping costs.</li>
+        <li><strong>100% Private Browser Execution:</strong> Every calculation runs locally inside your browser. Your pricing and cost inputs never leave your device.</li>
+      </ul>
+
+      <h2>Available Calculators</h2>
+      <ul>
+        <li><a href="./">Stripe, PayPal &amp; Etsy Fee Calculator</a> — Domestic, international, micropayment, and Etsy offsite ads breakdown with reverse pricing.</li>
+        <li><a href="./ebay-fee-calculator.html">eBay Fee &amp; Profit Calculator (2026)</a> — Category final value fees, $0.30/$0.40 per-order fees, promoted listings, Top Rated Plus discounts, and sales tax impact.</li>
+        <li><a href="./amazon-fee-calculator.html">Amazon FBA &amp; FBM Profit Calculator</a> — Category referral fees, FBA size/weight tiers, storage costs, PPC ad spend, margin, and ROI.</li>
+      </ul>
+
+      <h2>Contact &amp; Feedback</h2>
+      <div class="contact-box">
+        <p>Spotted a recent marketplace fee change, found a calculation bug, or want us to add a new platform (such as Shopify, TikTok Shop, or Upwork)?</p>
+        <p>Submit a message anytime through our public support and issue tracker. We review feedback regularly and keep fee tables up to date.</p>
+        <a href="https://github.com/santouxiaozhuzhu-ship-it/fee-calculator-hub/issues" target="_blank" rel="noopener noreferrer" class="contact-btn">Open Feedback &amp; Support Page →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 FeeCalc Hub · <a href="./">All Calculators</a> · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy Policy</a></span>
+    <span>Independent tool site; not affiliated with Stripe, PayPal, Etsy, eBay, or Amazon.</span>
+  </footer>
+</body>
+</html>
