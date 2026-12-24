@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eBay Fee Calculator (2026 US Rates) — Profit &amp; Final Value Fee | FeeCalc Hub</title>
-  <meta name="description" content="Free 2026 eBay fee calculator for US sellers. Calculate exact 13.6% final value fees, $0.30/$0.40 per-order fees, promoted listings, Top Rated Plus discounts, and net profit." />
+  <title>eBay Fee &amp; Profit Calculator (2026 US) — Final Value &amp; ROI | FeeCalc Hub</title>
+  <meta name="description" content="Free 2026 eBay US seller fee calculator. Calculate 13.6% final value fees, $0.30/$0.40 per-order fees, promoted listings, Top Rated Plus discounts, sales tax impact, and net profit." />
   <link rel="canonical" href="https://santouxiaozhuzhu-ship-it.github.io/fee-calculator-hub/ebay-fee-calculator.html" />
   <style>
     :root {
@@ -100,7 +100,7 @@
     .hero p {
       color: var(--muted);
       font-size: 0.98rem;
-      max-width: 680px;
+      max-width: 700px;
     }
 
     .calc-grid {
@@ -190,6 +190,7 @@
 
     .has-prefix input { padding-left: 26px; }
     input:focus, select:focus { border-color: var(--accent); }
+    .hidden { display: none !important; }
 
     .check-group {
       display: flex;
@@ -389,7 +390,10 @@
       <a href="./" class="brand">FeeCalc Hub</a>
       <nav class="nav-links" aria-label="Calculators">
         <a href="./" class="nav-link">Stripe / PayPal / Etsy</a>
-        <a href="./ebay-fee-calculator.html" class="nav-link active">eBay Calculator</a>
+        <a href="./ebay-fee-calculator.html" class="nav-link active">eBay</a>
+        <a href="./amazon-fee-calculator.html" class="nav-link">Amazon FBA</a>
+        <a href="./shopify-fee-calculator.html" class="nav-link">Shopify</a>
+        <a href="./tiktok-shop-fee-calculator.html" class="nav-link">TikTok Shop</a>
       </nav>
     </div>
   </header>
@@ -397,7 +401,7 @@
   <main>
     <section class="hero">
       <h1>eBay Fee &amp; Profit Calculator (2026 US)</h1>
-      <p>Calculate exact eBay final value fees, per-order fees ($0.30 / $0.40), promoted listing ad costs, sales tax impact, and your real take-home profit.</p>
+      <p>Calculate exact eBay final value fees, $0.30/$0.40 per-order fees, promoted listing ad rates, Top Rated Plus discounts, and sales tax impact—or reverse-solve your ideal listing price.</p>
     </section>
 
     <div class="calc-grid">
@@ -408,36 +412,48 @@
         </div>
 
         <div class="field">
-          <label id="primary-label" for="primary-amount">Item Sale Price (USD)</label>
+          <label id="primary-label" for="primary-amount">Sold Item Price (USD)</label>
           <div class="input-wrap has-prefix">
             <span class="prefix">$</span>
             <input type="number" id="primary-amount" value="50" min="0" step="0.01" />
           </div>
         </div>
 
-        <div class="field">
-          <label for="ebay-category">eBay Category (US Seller)</label>
-          <select id="ebay-category">
-            <option value="most">Most Categories (No Store) — 13.6%</option>
-            <option value="store_most">Most Categories (Basic/Premium Store) — 12.7%</option>
-            <option value="books">Books, Movies &amp; Music (excl. Vinyl) — 15.3%</option>
-            <option value="cards">Trading Cards, Collectibles &amp; Coins — 13.25%</option>
-            <option value="jewelry">Jewelry, Watches &amp; Handbags — 15.0%</option>
-            <option value="guitars">Guitars &amp; Basses — 6.7%</option>
-            <option value="shoes">Athletic Shoes ($150+: 8% / Under $150: 13.6%)</option>
-          </select>
+        <div class="field-row">
+          <div>
+            <label for="ebay-category">Category Final Value Fee</label>
+            <select id="ebay-category">
+              <option value="13.6">Most Categories — 13.6%</option>
+              <option value="15.3">Books, Movies &amp; Music — 15.3%</option>
+              <option value="12.7">Basic Store (Most Categories) — 12.7%</option>
+              <option value="8.0">Athletic Shoes ($150+) — 8.0%</option>
+              <option value="6.7">Guitars &amp; Basses — 6.7%</option>
+              <option value="15.0">Jewelry &amp; Watches — 15.0%</option>
+              <option value="3.0">Heavy Equipment / Commercial — 3.0%</option>
+              <option value="custom">Custom Category %</option>
+            </select>
+          </div>
+          <div>
+            <label for="promoted-rate">Promoted Listings Ad Rate (%)</label>
+            <input type="number" id="promoted-rate" value="0" min="0" max="100" step="0.1" />
+          </div>
+        </div>
+
+        <div id="custom-cat-wrap" class="field hidden">
+          <label for="custom-cat">Custom Final Value Fee (%)</label>
+          <input type="number" id="custom-cat" value="13.6" min="0" max="50" step="0.1" />
         </div>
 
         <div class="field-row">
           <div>
-            <label for="ship-charge">Shipping Charged ($)</label>
+            <label for="ship-charge">Shipping Charged to Buyer ($)</label>
             <div class="input-wrap has-prefix">
               <span class="prefix">$</span>
-              <input type="number" id="ship-charge" value="6" min="0" step="0.01" />
+              <input type="number" id="ship-charge" value="6.00" min="0" step="0.01" />
             </div>
           </div>
           <div>
-            <label for="ship-cost">Your Shipping Cost ($)</label>
+            <label for="ship-cost">Your Actual Shipping Cost ($)</label>
             <div class="input-wrap has-prefix">
               <span class="prefix">$</span>
               <input type="number" id="ship-cost" value="5.50" min="0" step="0.01" />
@@ -447,31 +463,26 @@
 
         <div class="field-row">
           <div>
-            <label for="item-cost">Item / Sourcing Cost ($)</label>
+            <label for="item-cost">Item Cost / COGS ($)</label>
             <div class="input-wrap has-prefix">
               <span class="prefix">$</span>
-              <input type="number" id="item-cost" value="15" min="0" step="0.01" />
+              <input type="number" id="item-cost" value="15.00" min="0" step="0.01" />
             </div>
           </div>
           <div>
-            <label for="promo-rate">Promoted Listing Ad (%)</label>
-            <input type="number" id="promo-rate" value="0" min="0" max="50" step="0.1" />
+            <label for="sales-tax">Buyer Sales Tax (%)</label>
+            <input type="number" id="sales-tax" value="6.5" min="0" max="20" step="0.1" />
           </div>
-        </div>
-
-        <div class="field">
-          <label for="sales-tax">Est. Buyer Sales Tax (%) — eBay charges fees on tax</label>
-          <input type="number" id="sales-tax" value="0" min="0" max="20" step="0.1" />
         </div>
 
         <div class="check-group">
           <label class="check-label">
             <input type="checkbox" id="top-rated" />
-            Top Rated Plus seller (10% discount on final value fee %)
+            Top Rated Plus seller (10% discount on Final Value Fee %)
           </label>
           <label class="check-label">
-            <input type="checkbox" id="intl-buyer" />
-            International buyer delivery address (+1.65% fee)
+            <input type="checkbox" id="intl-fee" />
+            International buyer surcharge (+1.65%)
           </label>
         </div>
       </div>
@@ -479,13 +490,13 @@
       <div class="card">
         <div class="result-hero">
           <div class="result-label" id="result-label">Estimated Net Profit</div>
-          <div class="result-value" id="result-value">$27.48</div>
-          <div class="result-sub" id="result-sub">Profit margin: 49.1% · ROI: 134.0%</div>
+          <div class="result-value" id="result-value">$27.01</div>
+          <div class="result-sub" id="result-sub">Profit margin: 48.2% · ROI: 131.8%</div>
         </div>
 
         <div class="bar-wrap" aria-hidden="true">
-          <div class="bar-net" id="bar-net" style="width: 49%;"></div>
-          <div class="bar-fee" id="bar-fee" style="width: 14%;"></div>
+          <div class="bar-net" id="bar-net" style="width: 48%;"></div>
+          <div class="bar-fee" id="bar-fee" style="width: 15%;"></div>
           <div class="bar-cost" id="bar-cost" style="width: 37%;"></div>
         </div>
 
@@ -496,47 +507,36 @@
     </div>
 
     <section class="section">
-      <h2>2026 eBay US Final Value Fee Schedule</h2>
+      <h2>2026 eBay US Seller Fee Schedule</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Category</th>
-              <th>Final Value Fee</th>
-              <th>Per-Order Fee</th>
-              <th>Notes</th>
+              <th>Fee Component</th>
+              <th>Standard US Rate</th>
+              <th>How It Applies</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Most Categories (No Store)</strong></td>
+              <td><strong>Final Value Fee (Most Categories)</strong></td>
               <td>13.6% (up to $7,500)</td>
-              <td>$0.30 (≤$10) / $0.40 (&gt;$10)</td>
-              <td>2.35% on the portion of the sale over $7,500.</td>
+              <td>Charged on total sale amount: item price + shipping + buyer sales tax.</td>
             </tr>
             <tr>
-              <td><strong>Most Categories (Store)</strong></td>
-              <td>12.7% (up to $2,500)</td>
-              <td>$0.30 (≤$10) / $0.40 (&gt;$10)</td>
-              <td>Applies to Basic, Premium, Anchor, and Enterprise Stores.</td>
+              <td><strong>Per-Order Fixed Fee</strong></td>
+              <td>$0.30 (≤ $10) / $0.40 (&gt; $10)</td>
+              <td>Flat fee per order based on total buyer payment including shipping and tax.</td>
             </tr>
             <tr>
-              <td><strong>Books, Movies &amp; Music</strong></td>
-              <td>15.3% (up to $7,500)</td>
-              <td>$0.30 (≤$10) / $0.40 (&gt;$10)</td>
-              <td>Vinyl records fall under Most Categories (13.6%).</td>
+              <td><strong>Top Rated Plus Discount</strong></td>
+              <td>10% off FVF percentage</td>
+              <td>Applies to the percentage portion of the final value fee (not the fixed fee or ad fees).</td>
             </tr>
             <tr>
-              <td><strong>Trading Cards &amp; Coins</strong></td>
-              <td>13.25% (up to $7,500)</td>
-              <td>$0.30 (≤$10) / $0.40 (&gt;$10)</td>
-              <td>Includes sports cards, CCG, and most collectible coins.</td>
-            </tr>
-            <tr>
-              <td><strong>Athletic Shoes ($150+)</strong></td>
-              <td>8.0%</td>
-              <td>$0.00</td>
-              <td>Orders under $150 are charged standard 13.6% + per-order fee.</td>
+              <td><strong>International Fee</strong></td>
+              <td>1.65%</td>
+              <td>Charged when the buyer's registered address or shipping address is outside the US.</td>
             </tr>
           </tbody>
         </table>
@@ -547,28 +547,28 @@
       <h2>eBay Seller Fee FAQ</h2>
       <div class="faq-grid">
         <div class="faq-item">
-          <h3>What is eBay's per-order fee in 2026?</h3>
-          <p>eBay charges a fixed $0.30 per-order fee on total sales of $10.00 or less, and $0.40 on orders over $10.00. This is separate from the percentage final value fee.</p>
+          <h3>Does eBay really charge fees on sales tax?</h3>
+          <p>Yes. eBay calculates its final value fee percentage on the total amount of the sale paid by the buyer, which includes item price, shipping, and applicable state sales tax.</p>
         </div>
         <div class="faq-item">
-          <h3>Does eBay charge fees on shipping and sales tax?</h3>
-          <p>Yes. eBay calculates final value fees on the total amount the buyer pays, including item price, buyer-paid shipping, handling, and any applicable sales tax collected at checkout.</p>
+          <h3>When is the per-order fee $0.30 instead of $0.40?</h3>
+          <p>Orders with a total payment of $10.00 or less incur a $0.30 fixed fee. Orders over $10.00 incur a $0.40 fixed fee. This calculator switches automatically.</p>
         </div>
         <div class="faq-item">
-          <h3>How much does Top Rated Plus save?</h3>
-          <p>Top Rated Plus listings receive a 10% discount on the percentage portion of the final value fee (for example, 13.6% drops to 12.24%). The fixed per-order fee is not discounted.</p>
+          <h3>How are Promoted Listings fees calculated?</h3>
+          <p>For Promoted Listings Standard, eBay charges your chosen ad rate percentage on the total sale amount (item + shipping + sales tax) only when a buyer clicks your ad and purchases within 30 days.</p>
         </div>
         <div class="faq-item">
           <h3>Do I still pay separate PayPal or payment processing fees?</h3>
-          <p>No. eBay Managed Payments builds payment processing directly into the final value fee, so you do not pay an extra PayPal or Stripe processing fee on top.</p>
+          <p>No. Under eBay Managed Payments, payment processing is built into the final value fee and per-order fee—there is no extra PayPal fee on top.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>© 2026 FeeCalc Hub · <a href="./">All Calculators</a></span>
-    <span>Estimates based on standard US eBay fee schedules; verify exact rates in eBay Seller Hub.</span>
+    <span>© 2026 FeeCalc Hub · <a href="./">All Calculators</a> · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy Policy</a></span>
+    <span>Estimates for US eBay sellers; confirm exact category fees in eBay Seller Hub.</span>
   </footer>
 
   <script>
@@ -576,100 +576,72 @@
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
 
-    const CATEGORY_CONFIG = {
-      most:       { rate: 0.136,  cap: 7500, overRate: 0.0235 },
-      store_most: { rate: 0.127,  cap: 2500, overRate: 0.0235 },
-      books:      { rate: 0.153,  cap: 7500, overRate: 0.0235 },
-      cards:      { rate: 0.1325, cap: 7500, overRate: 0.0235 },
-      jewelry:    { rate: 0.15,   cap: 5000, overRate: 0.09   },
-      guitars:    { rate: 0.067,  cap: 7500, overRate: 0.0235 },
-      shoes:      { rate: 0.136,  cap: 7500, overRate: 0.0235 }
-    };
+    function getCategoryRate() {
+      const val = $("ebay-category").value;
+      if (val === "custom") {
+        return Math.max(0, Math.min(50, parseFloat($("custom-cat").value) || 0)) / 100;
+      }
+      return parseFloat(val) / 100;
+    }
+
+    function updateVisibility() {
+      $("custom-cat-wrap").classList.toggle("hidden", $("ebay-category").value !== "custom");
+      $("primary-label").textContent =
+        mode === "forward" ? "Sold Item Price (USD)" : "Desired Net Profit (USD)";
+    }
 
     function computeForward(itemPrice) {
-      const cat = $("ebay-category").value;
       const shipCharge = Math.max(0, parseFloat($("ship-charge").value) || 0);
       const shipCost = Math.max(0, parseFloat($("ship-cost").value) || 0);
       const itemCost = Math.max(0, parseFloat($("item-cost").value) || 0);
-      const promoRate = Math.max(0, parseFloat($("promo-rate").value) || 0) / 100;
-      const taxRate = Math.max(0, parseFloat($("sales-tax").value) || 0) / 100;
+      const taxRate = Math.max(0, Math.min(20, parseFloat($("sales-tax").value) || 0)) / 100;
+      const promotedRate = Math.max(0, Math.min(100, parseFloat($("promoted-rate").value) || 0)) / 100;
+
+      const baseCatRate = getCategoryRate();
       const isTopRated = $("top-rated").checked;
-      const isIntl = $("intl-buyer").checked;
+      const effFvfRate = isTopRated ? baseCatRate * 0.9 : baseCatRate;
+      const intlRate = $("intl-fee").checked ? 0.0165 : 0;
 
       const revenue = itemPrice + shipCharge;
-      const taxAmt = revenue * taxRate;
-      const feeBase = revenue + taxAmt;
+      const salesTaxAmt = revenue * taxRate;
+      const totalBuyerPaid = revenue + salesTaxAmt;
 
-      let fvfAmt = 0;
-      let perOrderFee = 0;
-      let effectiveFvfLabel = "";
+      const fvfPctAmt = totalBuyerPaid * effFvfRate;
+      const fixedOrderFee = revenue > 0 ? (totalBuyerPaid <= 10 ? 0.30 : 0.40) : 0;
+      const promotedAmt = totalBuyerPaid * promotedRate;
+      const intlAmt = totalBuyerPaid * intlRate;
 
-      if (feeBase > 0) {
-        if (cat === "shoes" && feeBase >= 150) {
-          const r = 0.08 * (isTopRated ? 0.9 : 1);
-          fvfAmt = feeBase * r;
-          perOrderFee = 0;
-          effectiveFvfLabel = `${(r * 100).toFixed(2)}%`;
-        } else {
-          const cfg = CATEGORY_CONFIG[cat];
-          const basePart = Math.min(feeBase, cfg.cap);
-          const overPart = Math.max(0, feeBase - cfg.cap);
-          const rawFvf = basePart * cfg.rate + overPart * cfg.overRate;
-          fvfAmt = rawFvf * (isTopRated ? 0.9 : 1);
-          perOrderFee = feeBase <= 10 ? 0.30 : 0.40;
-          const effPct = (fvfAmt / feeBase) * 100;
-          effectiveFvfLabel = `${effPct.toFixed(2)}%`;
-        }
-      } else {
-        effectiveFvfLabel = "0.00%";
-      }
-
-      const promoAmt = feeBase * promoRate;
-      const intlAmt = isIntl ? feeBase * 0.0165 : 0;
-      const totalFees = fvfAmt + perOrderFee + promoAmt + intlAmt;
+      const totalEbayFees = fvfPctAmt + fixedOrderFee + promotedAmt + intlAmt;
       const totalCosts = itemCost + shipCost;
-      const netProfit = revenue - totalFees - totalCosts;
+      const netProfit = revenue - totalEbayFees - totalCosts;
 
       return {
-        itemPrice, shipCharge, revenue, taxAmt, feeBase,
-        fvfAmt, effectiveFvfLabel, perOrderFee, promoAmt, intlAmt,
-        totalFees, totalCosts, netProfit, promoRate, isIntl
+        itemPrice, shipCharge, revenue, salesTaxAmt, totalBuyerPaid,
+        baseCatRate, effFvfRate, isTopRated, promotedRate, intlRate,
+        fvfPctAmt, fixedOrderFee, promotedAmt, intlAmt,
+        totalEbayFees, totalCosts, netProfit
       };
     }
 
     function solveReverse(targetProfit) {
-      const cat = $("ebay-category").value;
       const shipCharge = Math.max(0, parseFloat($("ship-charge").value) || 0);
       const shipCost = Math.max(0, parseFloat($("ship-cost").value) || 0);
       const itemCost = Math.max(0, parseFloat($("item-cost").value) || 0);
-      const promoRate = Math.max(0, parseFloat($("promo-rate").value) || 0) / 100;
-      const taxRate = Math.max(0, parseFloat($("sales-tax").value) || 0) / 100;
-      const isTopRated = $("top-rated").checked;
-      const isIntl = $("intl-buyer").checked;
+      const taxRate = Math.max(0, Math.min(20, parseFloat($("sales-tax").value) || 0)) / 100;
+      const promotedRate = Math.max(0, Math.min(100, parseFloat($("promoted-rate").value) || 0)) / 100;
+
+      const baseCatRate = getCategoryRate();
+      const effFvfRate = $("top-rated").checked ? baseCatRate * 0.9 : baseCatRate;
+      const intlRate = $("intl-fee").checked ? 0.0165 : 0;
+
+      const varOnBase = effFvfRate + promotedRate + intlRate;
+      const effKeepFactor = 1 - (1 + taxRate) * varOnBase;
+      if (effKeepFactor <= 0.01) return computeForward(0);
 
       const totalCosts = itemCost + shipCost;
-      const T = 1 + taxRate;
-      const extraRate = promoRate + (isIntl ? 0.0165 : 0);
-
-      function solveWithRate(fvfRate, fixedFee) {
-        const effVar = T * (fvfRate * (isTopRated ? 0.9 : 1) + extraRate);
-        if (effVar >= 0.99) return 0;
-        return (targetProfit + fixedFee + totalCosts) / (1 - effVar);
-      }
-
-      let revenue = 0;
-      if (cat === "shoes") {
-        const revHigh = solveWithRate(0.08, 0);
-        if (revHigh * T >= 150) {
-          revenue = revHigh;
-        } else {
-          const revStd = solveWithRate(0.136, 0.40);
-          revenue = revStd * T <= 10 ? solveWithRate(0.136, 0.30) : revStd;
-        }
-      } else {
-        const cfg = CATEGORY_CONFIG[cat];
-        const revStd = solveWithRate(cfg.rate, 0.40);
-        revenue = revStd * T <= 10 ? solveWithRate(cfg.rate, 0.30) : revStd;
+      let revenue = (targetProfit + 0.40 + totalCosts) / effKeepFactor;
+      if (revenue * (1 + taxRate) <= 10) {
+        revenue = (targetProfit + 0.30 + totalCosts) / effKeepFactor;
       }
 
       const itemPrice = Math.max(0, revenue - shipCharge);
@@ -690,33 +662,37 @@
       } else {
         $("result-label").textContent = "Recommended Item Price";
         $("result-value").textContent = fmt(res.itemPrice);
-        $("result-sub").textContent = `Total buyer payment: ${fmt(res.revenue)} · Total fees: ${fmt(res.totalFees)}`;
+        $("result-sub").textContent = `Seller revenue: ${fmt(res.revenue)} · Total eBay fees: ${fmt(res.totalEbayFees)}`;
       }
 
       const denom = res.revenue > 0 ? res.revenue : 1;
       const netPct = res.revenue > 0 ? Math.max(0, (res.netProfit / denom) * 100) : 0;
-      const feePct = res.revenue > 0 ? Math.min(100, (res.totalFees / denom) * 100) : 0;
+      const feePct = res.revenue > 0 ? Math.min(100, (res.totalEbayFees / denom) * 100) : 0;
       const costPct = res.revenue > 0 ? Math.min(100 - feePct, (res.totalCosts / denom) * 100) : 0;
 
       $("bar-net").style.width = `${netPct}%`;
       $("bar-fee").style.width = `${feePct}%`;
       $("bar-cost").style.width = `${costPct}%`;
 
+      const fvfLabel = res.isTopRated
+        ? `Final Value Fee (${(res.effFvfRate * 100).toFixed(2)}% w/ TRP)`
+        : `Final Value Fee (${(res.effFvfRate * 100).toFixed(2)}%)`;
+
       const rows = [
-        ["Item Price + Shipping Charged", fmt(res.revenue), ""]
+        ["Seller Revenue (Item + Shipping)", fmt(res.revenue), ""],
+        ["Buyer Total w/ Sales Tax (Fee Base)", fmt(res.totalBuyerPaid), ""],
+        [fvfLabel, "-" + fmt(res.fvfPctAmt), "text-red"],
+        ["Per-Order Fixed Fee", "-" + fmt(res.fixedOrderFee), "text-red"]
       ];
-      if (res.taxAmt > 0) {
-        rows.push(["Est. Buyer Sales Tax (Fee Base)", fmt(res.taxAmt), ""]);
+
+      if (res.promotedRate > 0) {
+        rows.push([`Promoted Listings (${(res.promotedRate * 100).toFixed(1)}%)`, "-" + fmt(res.promotedAmt), "text-red"]);
       }
-      rows.push([`Final Value Fee (${res.effectiveFvfLabel})`, "-" + fmt(res.fvfAmt), "text-red"]);
-      rows.push(["Per-Order Fee", "-" + fmt(res.perOrderFee), "text-red"]);
-      if (res.promoRate > 0) {
-        rows.push([`Promoted Listing (${(res.promoRate * 100).toFixed(1)}%)`, "-" + fmt(res.promoAmt), "text-red"]);
-      }
-      if (res.isIntl) {
+      if (res.intlRate > 0) {
         rows.push(["International Fee (1.65%)", "-" + fmt(res.intlAmt), "text-red"]);
       }
-      rows.push(["Total eBay Fees", "-" + fmt(res.totalFees), "text-red"]);
+
+      rows.push(["Total eBay Fees", "-" + fmt(res.totalEbayFees), "text-red"]);
       rows.push(["Item + Shipping Costs", "-" + fmt(res.totalCosts), ""]);
       rows.push(["Estimated Net Profit", fmt(res.netProfit), res.netProfit >= 0 ? "text-green" : "text-red"]);
 
@@ -730,18 +706,21 @@
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         mode = btn.dataset.mode;
-        $("primary-label").textContent =
-          mode === "forward" ? "Item Sale Price (USD)" : "Desired Net Profit (USD)";
+        updateVisibility();
         calculate();
       });
     });
 
     [
-      "primary-amount", "ebay-category", "ship-charge", "ship-cost",
-      "item-cost", "promo-rate", "sales-tax", "top-rated", "intl-buyer"
+      "primary-amount", "ebay-category", "custom-cat", "promoted-rate",
+      "ship-charge", "ship-cost", "item-cost", "sales-tax",
+      "top-rated", "intl-fee"
     ].forEach((id) => {
       const el = $(id);
-      el.addEventListener(el.type === "checkbox" ? "change" : "input", calculate);
+      el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+        updateVisibility();
+        calculate();
+      });
     });
 
     $("copy-btn").addEventListener("click", () => {
@@ -760,6 +739,7 @@
       });
     });
 
+    updateVisibility();
     calculate();
   </script>
 </body>
